@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>金融勇士試煉</title><link rel="stylesheet" href="style.css"></head><body>
+<div id="app">
+  <header class="topbar"><img src="assets/ui/title.png" class="title-img" alt="金融勇士試煉"><div class="stats"><span>❤️ <b id="hp">100</b>/100</span><span>🪙 <b id="coins">0</b></span><span>⚔️ <b id="atk">30</b></span></div></header>
+  <main id="battle" class="screen battle-screen">
+    <section class="stage-card"><div><b id="stageLabel">第 1 關｜野狼</b><small id="progress">題目 1</small></div><div class="enemy-hp"><span>怪物 HP</span><div class="bar"><i id="enemyHpBar"></i></div><b id="enemyHpText">100/100</b></div></section>
+    <section class="arena"><img id="wizard" src="assets/characters/wizard.png" alt="魔法師"><img id="monster" src="assets/characters/wolf.png" alt="野狼"><div id="fx" class="fx"></div></section>
+    <section class="quiz-card"><h2 id="question">載入題目中…</h2><div id="answers" class="answers"></div><div id="feedback" class="feedback"></div></section>
+  </main>
+  <main id="shop" class="screen hidden shop-screen"><div class="shop-panel"><h1>關卡商店</h1><p>補給一下，再繼續下一關！</p><div class="shop-grid">
+    <button class="shop-item" data-item="potion"><img src="assets/items/potion.png"><b>回血藥水</b><span>恢復 30 HP</span><strong>35 金幣</strong></button>
+    <button class="shop-item" data-item="crystal"><img src="assets/items/crystal.png"><b>攻擊水晶</b><span>接下來 3 次攻擊 +20</span><strong>45 金幣</strong></button>
+    <button class="shop-item" data-item="revive"><img src="assets/items/revive.png"><b>復活符</b><span>倒下時恢復 50 HP</span><strong>70 金幣</strong></button>
+  </div><div id="shopMsg" class="shop-msg"></div><button id="nextStage" class="primary">前往下一關</button></div></main>
+  <main id="result" class="screen hidden result-screen"><div class="result-card"><h1 id="resultTitle">試煉完成！</h1><div id="resultBody"></div><button id="retry" class="primary">重新挑戰</button></div></main>
+</div><script src="game.js"></script></body></html>
