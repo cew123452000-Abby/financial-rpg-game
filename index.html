@@ -1,15 +1,96 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>金融勇士試煉</title><link rel="stylesheet" href="style.css"></head><body>
-<div id="app">
-  <header class="topbar"><img src="assets/ui/title.png" class="title-img" alt="金融勇士試煉"><div class="stats"><span>❤️ <b id="hp">100</b>/100</span><span>🪙 <b id="coins">0</b></span><span>⚔️ <b id="atk">30</b></span></div></header>
-  <main id="battle" class="screen battle-screen">
-    <section class="stage-card"><div><b id="stageLabel">第 1 關｜野狼</b><small id="progress">題目 1</small></div><div class="enemy-hp"><span>怪物 HP</span><div class="bar"><i id="enemyHpBar"></i></div><b id="enemyHpText">100/100</b></div></section>
-    <section class="arena"><img id="wizard" src="assets/characters/wizard.png" alt="魔法師"><img id="monster" src="assets/characters/wolf.png" alt="野狼"><div id="fx" class="fx"></div></section>
-    <section class="quiz-card"><h2 id="question">載入題目中…</h2><div id="answers" class="answers"></div><div id="feedback" class="feedback"></div></section>
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102f3b">
+  <meta name="description" content="適合國小中年級的金融教育四選一打怪 RPG。">
+  <title>金融勇士試煉｜中年級金融教育 RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="start-screen" class="screen start-screen active" aria-labelledby="game-title">
+      <div class="start-fog"></div>
+      <div class="title-wrap">
+        <p class="eyebrow">中年級金融教育 × 奇幻冒險</p>
+        <h1 id="game-title"><span>金融勇士</span>試煉</h1>
+        <p class="subtitle">用知識施展魔法，擊退五大怪物！</p>
+      </div>
+      <img class="start-wizard" src="assets/characters/wizard.png" alt="戴著星星帽、手持魔杖的可愛小魔法師">
+      <div class="mission-card">
+        <div class="mission-stats"><span>初始生命 <b>100 HP</b></span><span>題庫內容 <b>40 題</b></span></div>
+        <p>每答對一題就能攻擊並獲得金幣；答錯會失去生命值。打贏每一關，都能進入商店補充裝備。</p>
+        <button id="start-btn" class="primary-btn">開始試煉 <span aria-hidden="true">➜</span></button>
+      </div>
+    </section>
+
+    <section id="battle-screen" class="screen battle-screen" aria-label="戰鬥畫面">
+      <header class="game-hud">
+        <div class="brand-mini"><span class="star">✦</span><span>金融勇士試煉</span></div>
+        <div class="hud-stats">
+          <div class="hud-pill"><span class="hud-icon heart-icon">♥</span><span>HP</span><b id="hp-text">100 / 100</b></div>
+          <div class="hud-pill"><span class="coin-icon">●</span><span>金幣</span><b id="coin-text">0</b></div>
+          <button id="sound-btn" class="icon-btn" aria-label="切換音效">♪</button>
+        </div>
+      </header>
+
+      <div class="progress-shell" aria-label="關卡進度">
+        <div id="stage-progress" class="stage-progress"></div>
+      </div>
+
+      <div class="battlefield">
+        <div class="combatant hero-side">
+          <div class="name-tag">魔法師</div>
+          <img id="wizard-img" class="fighter wizard-fighter" src="assets/characters/wizard.png" alt="玩家魔法師">
+          <div class="bar-box"><div class="bar"><i id="hero-hp-bar"></i></div><span id="hero-hp-small">100 / 100</span></div>
+        </div>
+        <div id="magic-bolt" class="magic-bolt" aria-hidden="true">✦</div>
+        <div class="combatant monster-side">
+          <div id="monster-name" class="name-tag enemy-tag">野狼</div>
+          <img id="monster-img" class="fighter monster-fighter" src="assets/characters/wolf.png" alt="本關怪物">
+          <div class="bar-box enemy-bar"><div class="bar"><i id="monster-hp-bar"></i></div><span id="monster-hp-small">100 / 100</span></div>
+        </div>
+      </div>
+
+      <section class="question-panel" aria-live="polite">
+        <div class="question-meta"><span id="stage-label">第一關 · 森林入口</span><span id="question-count">第 1 / 8 題</span></div>
+        <h2 id="question-text">題目載入中……</h2>
+        <div id="answers" class="answers"></div>
+        <div id="feedback" class="feedback" role="status"></div>
+      </section>
+    </section>
+
+    <section id="shop-screen" class="screen shop-screen" aria-labelledby="shop-title">
+      <header class="shop-header">
+        <div><p class="eyebrow">關卡完成 · 冒險補給</p><h2 id="shop-title">星光雜貨鋪</h2><p>準備好再出發，金幣要花在最需要的地方喔！</p></div>
+        <div class="shop-wallet"><span class="coin-icon">●</span> <b id="shop-coins">0</b> 金幣</div>
+      </header>
+      <div id="shop-items" class="shop-items"></div>
+      <div id="inventory" class="inventory"></div>
+      <button id="next-stage-btn" class="primary-btn">前往下一關 <span aria-hidden="true">➜</span></button>
+    </section>
+
+    <section id="result-screen" class="screen result-screen" aria-labelledby="result-title">
+      <div class="result-card">
+        <p id="result-kicker" class="eyebrow">冒險完成</p>
+        <h2 id="result-title">金融勇士誕生！</h2>
+        <img id="result-wizard" src="assets/characters/wizard.png" alt="完成試煉的魔法師">
+        <p id="result-message" class="result-message"></p>
+        <div class="score-grid">
+          <div><span>答對題數</span><b id="correct-score">0</b></div>
+          <div><span>正確率</span><b id="accuracy-score">0%</b></div>
+          <div><span>剩餘金幣</span><b id="final-coins">0</b></div>
+        </div>
+        <div id="result-rank" class="rank-badge">理財見習生</div>
+        <button id="retry-btn" class="primary-btn">重新挑戰</button>
+      </div>
+    </section>
   </main>
-  <main id="shop" class="screen hidden shop-screen"><div class="shop-panel"><h1>關卡商店</h1><p>補給一下，再繼續下一關！</p><div class="shop-grid">
-    <button class="shop-item" data-item="potion"><img src="assets/items/potion.png"><b>回血藥水</b><span>恢復 30 HP</span><strong>35 金幣</strong></button>
-    <button class="shop-item" data-item="crystal"><img src="assets/items/crystal.png"><b>攻擊水晶</b><span>接下來 3 次攻擊 +20</span><strong>45 金幣</strong></button>
-    <button class="shop-item" data-item="revive"><img src="assets/items/revive.png"><b>復活符</b><span>倒下時恢復 50 HP</span><strong>70 金幣</strong></button>
-  </div><div id="shopMsg" class="shop-msg"></div><button id="nextStage" class="primary">前往下一關</button></div></main>
-  <main id="result" class="screen hidden result-screen"><div class="result-card"><h1 id="resultTitle">試煉完成！</h1><div id="resultBody"></div><button id="retry" class="primary">重新挑戰</button></div></main>
-</div><script src="game.js"></script></body></html>
+  <script src="questions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
